@@ -1,5 +1,6 @@
 .wrangler/
 node_modules/
+.env
 body.json
 body.txt
 cookies.txt

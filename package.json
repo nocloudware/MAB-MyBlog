@@ -5,7 +5,7 @@
   "main": "src/workers/api/index.js",
   "scripts": {
     "start": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "deploy": "node scripts/deploy.js",
     "test": "wrangler test"
   },
   "dependencies": {
