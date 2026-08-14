@@ -42,11 +42,10 @@ Nadie puede censurarte, borrarte, ni espiarte
 | GitHub Releases | Cada artículo es un release con article.md + featured.webp + meta.json |
 | D1 como índice | Solo metadatos. El contenido vive en GitHub |
 | SSR | Renderizado al vuelo en Cloudflare Workers |
-| OG Tags | URLs absolutas para Twitter, Bluesky, WhatsApp, Facebook |
+| OG Tags | URLs absolutas para Bluesky, WhatsApp, Facebook |
 | Versionado | Cada edición crea una nueva versión (nuevo release) |
 | Soft delete | Los artículos "eliminados" siguen en GitHub |
 | Bluesky | Publicación via App Password + link card |
-| Twitter/X | Publicación via OAuth 1.0a |
 | Standard.site | AT Protocol para descubribilidad |
 | Programación | Publicaciones programadas y recurrentes |
 | Hashtags automáticos | Por día de la semana |
@@ -88,9 +87,9 @@ Crear Release        INSERT posts
 Subir assets         INSERT post_versions
 ↓
 [Si hay redes configuradas]
-↓                    ↓
-Bluesky API          Twitter API
-createRecord         POST /2/tweets
+↓
+Bluesky API
+createRecord
 ↓
 INSERT social_shares
 ```
@@ -146,7 +145,6 @@ mab-myblog/
 │   │       ├── releases.js       # Crear releases con assets
 │   │       ├── markdown.js       # Markdown → HTML
 │   │       ├── bluesky.js        # Bluesky API + App Password
-│   │       ├── twitter.js        # Twitter API + OAuth 1.0a
 │   │       ├── atproto.js        # Standard.site records
 │   │       └── social-delete.js  # Borrar posts en redes
 │   │
@@ -376,34 +374,33 @@ wrangler secret put REPO_NAME
 | 7 | `src/workers/lib/releases.js` | Creación de releases |
 | 8 | `src/workers/lib/markdown.js` | Markdown → HTML |
 | 9 | `src/workers/lib/bluesky.js` | API de Bluesky |
-| 10 | `src/workers/lib/twitter.js` | API de Twitter |
-| 11 | `src/workers/lib/atproto.js` | Standard.site |
-| 12 | `src/workers/lib/social-delete.js` | Borrado en redes |
-| 13 | `src/workers/api/index.js` | Worker principal |
-| 14 | `src/workers/renderer/index.js` | SSR |
-| 15 | `src/workers/scheduler/index.js` | Cron |
-| 16 | `src/editor/manifest.json` | PWA manifest |
-| 17 | `src/editor/sw.js` | Service Worker |
-| 18 | `src/editor/assets/js/markdown.js` | Preview cliente |
-| 19 | `src/editor/assets/js/image.js` | Procesamiento WebP |
-| 20 | `src/editor/assets/js/publisher.js` | Cliente API |
-| 21 | `src/editor/assets/css/editor.css` | Estilos |
-| 22 | `src/editor/assets/js/editor.js` | Lógica del editor |
-| 23 | `src/editor/index.html` | HTML del editor |
-| 24 | `src/public/index.html` | Entrada del blog |
-| 25 | `src/public/editor.html` | Entrada del editor |
+| 10 | `src/workers/lib/atproto.js` | Standard.site |
+| 11 | `src/workers/lib/social-delete.js` | Borrado en redes |
+| 12 | `src/workers/api/index.js` | Worker principal |
+| 13 | `src/workers/renderer/index.js` | SSR |
+| 14 | `src/workers/scheduler/index.js` | Cron |
+| 15 | `src/editor/manifest.json` | PWA manifest |
+| 16 | `src/editor/sw.js` | Service Worker |
+| 17 | `src/editor/assets/js/markdown.js` | Preview cliente |
+| 18 | `src/editor/assets/js/image.js` | Procesamiento WebP |
+| 19 | `src/editor/assets/js/publisher.js` | Cliente API |
+| 20 | `src/editor/assets/css/editor.css` | Estilos |
+| 21 | `src/editor/assets/js/editor.js` | Lógica del editor |
+| 22 | `src/editor/index.html` | HTML del editor |
+| 23 | `src/public/index.html` | Entrada del blog |
+| 24 | `src/public/editor.html` | Entrada del editor |
 
 ### 7.2 Fases
 
 | Fase | Archivos | Descripción |
 |------|----------|-------------|
 | 1. Fundación | 1-8 | Estructura, DB, utilidades, releases |
-| 2. Redes Sociales | 9-12 | Bluesky, Twitter, AT Protocol |
-| 3. API Worker | 13 | Router completo |
-| 4. Renderer | 14 | SSR del blog |
-| 5. Scheduler | 15 | Publicaciones programadas |
-| 6. Editor | 16-23 | PWA completa |
-| 7. Estáticos | 24-25 | Entradas del blog |
+| 2. Redes Sociales | 9-11 | Bluesky, AT Protocol |
+| 3. API Worker | 12 | Router completo |
+| 4. Renderer | 13 | SSR del blog |
+| 5. Scheduler | 14 | Publicaciones programadas |
+| 6. Editor | 15-22 | PWA completa |
+| 7. Estáticos | 23-24 | Entradas del blog |
 
 ---
 
@@ -435,12 +432,10 @@ wrangler secret put REPO_NAME
 | 8 | Soft delete | 404 en actual, v1 accesible |
 | 9 | Conectar Bluesky | Token cifrado en D1 |
 | 10 | Publicar en Bluesky | Post con link card |
-| 11 | Conectar Twitter | Token cifrado en D1 |
-| 12 | Publicar en Twitter | Tweet con URL |
-| 13 | Programar publicación | Se ejecuta en el momento indicado |
-| 14 | Eliminar de redes | Posts borrados, artículo intacto |
-| 15 | Eliminar artículo + redes | Posts borrados + artículo en 404 |
-| 16 | `.well-known/site.standard.publication` | Devuelve AT-URI |
+| 11 | Programar publicación | Se ejecuta en el momento indicado |
+| 12 | Eliminar de redes | Posts borrados, artículo intacto |
+| 13 | Eliminar artículo + redes | Posts borrados + artículo en 404 |
+| 14 | `.well-known/site.standard.publication` | Devuelve AT-URI |
 
 ---
 
@@ -471,11 +466,11 @@ wrangler secret put REPO_NAME
 
 ## 10. PRÓXIMOS PASOS
 
-1. Crear los 25 archivos en el orden especificado
+1. Crear los 24 archivos en el orden especificado
 2. Configurar secrets en Cloudflare
 3. Ejecutar schema en D1
 4. Deploy con `wrangler deploy`
-5. Ejecutar los 16 tests de validación
+5. Ejecutar los 14 tests de validación
 6. Publicar el primer artículo real
 7. Conectar redes sociales
 8. Probar programación de publicaciones

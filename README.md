@@ -6,7 +6,7 @@ Blog personal autonomo desplegado en infraestructura propia (GitHub + Cloudflare
 
 - Editor Markdown con vista previa en tiempo real
 - Panel de configuracion lateral con login/logout
-- Publicacion automatica en Bluesky y Twitter/X
+- Publicacion automatica en Bluesky
 - Almacenamiento en GitHub Releases (cada articulo es un release)
 - Open Graph completo con tarjetas optimizadas para redes sociales
 - Edicion y eliminacion de articulos con propagacion a redes sociales
@@ -23,7 +23,7 @@ Blog personal autonomo desplegado en infraestructura propia (GitHub + Cloudflare
 - Backend: Cloudflare Workers
 - Base de Datos: Cloudflare D1 (SQLite)
 - Almacenamiento: GitHub Releases
-- Redes Sociales: Bluesky API / Twitter API v2
+- Redes Sociales: Bluesky API
 - IA: Cloudflare Workers AI (Llama 3)
 - Protocolo: AT Protocol (Standard.site)
 

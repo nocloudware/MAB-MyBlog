@@ -130,7 +130,7 @@
 
         async function publishToSocial() {
             const slug = document.getElementById('slug')?.value || document.getElementById('title').value;
-            const platforms = ['bluesky', 'twitter'];
+            const platforms = ['bluesky'];
             try {
                 const result = await window.publisher.publish(slug, platforms);
                 alert('Published to social media!');
